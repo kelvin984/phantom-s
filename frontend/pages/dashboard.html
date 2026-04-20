@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhantomGuard AI - Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>PHANTOM<span>GUARD</span></h2>
+                <div class="user-status" id="user-status">● ONLINE</div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" onclick="switchPage('dashboard')">
+                    <span class="icon">[≡]</span> DASHBOARD
+                </a>
+                <a href="#" class="nav-item" onclick="switchPage('files')">
+                    <span class="icon">[▣]</span> FILE MANAGER
+                </a>
+                <a href="#" class="nav-item" onclick="switchPage('security')">
+                    <span class="icon">[⬆]</span> SECURITY
+                </a>
+                <a href="#" class="nav-item" onclick="switchPage('logs')">
+                    <span class="icon">[⧗]</span> ACTIVITY LOGS
+                </a>
+                <a href="#" class="nav-item" onclick="switchPage('ai-analysis')">
+                    <span class="icon">[◇]</span> AI ANALYSIS
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="PhantomGuardUtils.logout()">
+                    [◈] LOGOUT
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <h1 id="page-title">MAIN CONTROL CENTER</h1>
+                </div>
+                <div class="header-right">
+                    <div class="risk-badge" id="risk-badge">
+                        <span class="risk-label">RISK LEVEL</span>
+                        <span class="risk-value" id="risk-value">00</span>
+                    </div>
+                    <div class="user-info">
+                        <span id="username">Guardian</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Pages -->
+            
+            <!-- DASHBOARD PAGE -->
+            <div id="page-dashboard" class="page active">
+                <div class="dashboard-grid">
+                    <!-- System Status -->
+                    <div class="card card-full">
+                        <div class="card-header">⬆ SYSTEM STATUS</div>
+                        <div class="status-grid">
+                            <div class="status-item">
+                                <div class="status-label">ENCRYPTION ENGINE</div>
+                                <div class="status-value online">● ACTIVE</div>
+                            </div>
+                            <div class="status-item">
+                                <div class="status-label">BIOMETRIC SYSTEM</div>
+                                <div class="status-value online">● ARMED</div>
+                            </div>
+                            <div class="status-item">
+                                <div class="status-label">AI THREAT DETECTION</div>
+                                <div class="status-value online">● MONITORING</div>
+                            </div>
+                            <div class="status-item">
+                                <div class="status-label">SESSION TIMEOUT</div>
+                                <div class="status-value" id="timeout">30 MIN</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="card">
+                        <div class="card-header">📊 QUICK STATS</div>
+                        <div class="stat-item">
+                            <span class="stat-label">Files Stored</span>
+                            <span class="stat-value" id="total-files">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total Storage</span>
+                            <span class="stat-value" id="total-storage">0 MB</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Login Attempts</span>
+                            <span class="stat-value" id="login-attempts">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Alerts Panel -->
+                    <div class="card">
+                        <div class="card-header">⚠ SECURITY ALERTS</div>
+                        <div id="alerts-container" class="alerts-container">
+                            <div class="alert-item alert-info">
+                                [INFO] System initialized successfully
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Risk Score Chart -->
+                    <div class="card card-wide">
+                        <div class="card-header">◇ AI RISK ANALYSIS</div>
+                        <div class="risk-chart">
+                            <div class="risk-gauge">
+                                <svg viewBox="0 0 100 50" class="gauge">
+                                    <defs>
+                                        <linearGradient id="riskGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" style="stop-color:#00ff41;stop-opacity:1" />
+                                            <stop offset="50%" style="stop-color:#ffaa00;stop-opacity:1" />
+                                            <stop offset="100%" style="stop-color:#ff0055;stop-opacity:1" />
+                                        </linearGradient>
+                    </defs>
+                                    <path d="M 10 40 A 30 30 0 0 1 90 40" fill="none" stroke="url(#riskGradient)" stroke-width="4"/>
+                                    <path d="M 10 40 A 30 30 0 0 1 50 10" fill="none" stroke="rgba(0,255,0,0.2)" stroke-width="2" stroke-dasharray="2,2"/>
+                                    <line id="needle" x1="50" y1="40" x2="50" y2="10" stroke="#00ff41" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                <div class="gauge-label" id="gauge-label">LOW</div>
+                            </div>
+                            <div class="risk-info">
+                                <div class="risk-line">
+                                    <span>Current Risk Score:</span>
+                                    <span id="risk-score-value">00</span>
+                                </div>
+                                <div class="risk-line">
+                                    <span>Threat Level:</span>
+                                    <span id="threat-level">SAFE</span>
+                                </div>
+                                <div class="risk-line">
+                                    <span>Last Assessment:</span>
+                                    <span id="last-assessment">Just now</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Log -->
+                    <div class="card card-full">
+                        <div class="card-header">⧗ REAL-TIME SYSTEM LOG</div>
+                        <div id="system-log" class="system-log">
+                            <div class="log-entry">[INFO] PhantomGuard AI Dashboard loaded</div>
+                            <div class="log-entry">[SECURE] Session established</div>
+                            <div class="log-entry">[STATUS] All systems nominal</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FILE MANAGER PAGE -->
+            <div id="page-files" class="page">
+                <div class="file-manager">
+                    <!-- Upload Area -->
+                    <div class="card upload-card">
+                        <div class="card-header">⬇ SECURE UPLOAD</div>
+                        <div class="upload-area" id="upload-area" ondrop="handleFileDrop(event)" ondragover="handleDragOver(event)">
+                            <div class="upload-icon">⬇</div>
+                            <p>DRAG FILES HERE OR CLICK TO SELECT</p>
+                            <input type="file" id="file-input" style="display:none" onchange="handleFileSelect(event)" multiple accept="*/*">
+                            <button class="btn btn-primary" onclick="document.getElementById('file-input').click()">
+                                BROWSE FILES
+                            </button>
+                        </div>
+                        <div id="upload-status" class="upload-status"></div>
+                    </div>
+
+                    <!-- File List -->
+                    <div class="card card-full">
+                        <div class="card-header">📁 SECURE STORAGE VAULT</div>
+                        <div class="files-list" id="files-list">
+                            <div class="no-files">No files stored yet</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECURITY PAGE -->
+            <div id="page-security" class="page">
+                <div class="security-panel">
+                    <div class="card card-full">
+                        <div class="card-header">🔐 BIOMETRIC SETTINGS</div>
+                        <div class="security-section">
+                            <div class="security-item">
+                                <div class="security-label">FACE RECOGNITION</div>
+                                <button class="btn btn-secondary" onclick="initiateFaceCapture()">
+                                    [>>] CONFIGURE BIOMETRIC
+                                </button>
+                            </div>
+                            <div class="security-item">
+                                <div class="security-label">PASSWORD RESET</div>
+                                <button class="btn btn-secondary" onclick="initiatePasswordReset()">
+                                    [>>] CHANGE SECURITY KEY
+                                </button>
+                            </div>
+                            <div class="security-item">
+                                <div class="security-label">SESSION TIMEOUT (MINUTES)</div>
+                                <div class="input-group">
+                                    <input type="number" id="timeout-input" value="30" min="5" max="480">
+                                    <button class="btn btn-secondary" onclick="updateTimeout()">UPDATE</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card card-full">
+                        <div class="card-header">🔒 ENCRYPTION STATUS</div>
+                        <div class="encryption-info">
+                            <div class="info-row">
+                                <span>Algorithm:</span>
+                                <span class="highlight">AES-256-GCM</span>
+                            </div>
+                            <div class="info-row">
+                                <span>Key Derivation:</span>
+                                <span class="highlight">PBKDF2-SHA256</span>
+                            </div>
+                            <div class="info-row">
+                                <span>All Files:</span>
+                                <span class="highlight">ENCRYPTED ✓</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOGS PAGE -->
+            <div id="page-logs" class="page">
+                <div class="logs-panel">
+                    <div class="card card-full">
+                        <div class="card-header">⧗ COMPLETE ACTIVITY HISTORY</div>
+                        <div class="logs-list" id="logs-list">
+                            <div class="log-entry">
+                                <span class="log-time">NOW</span>
+                                <span class="log-msg">[SESSION] Dashboard accessed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card card-full">
+                        <div class="card-header">📊 ACTIVITY STATISTICS</div>
+                        <div class="stats-table">
+                            <div class="stat-row">
+                                <span>Total Logins:</span>
+                                <span id="total-logins">0</span>
+                            </div>
+                            <div class="stat-row">
+                                <span>Files Uploaded:</span>
+                                <span id="total-uploads">0</span>
+                            </div>
+                            <div class="stat-row">
+                                <span>Files Downloaded:</span>
+                                <span id="total-downloads">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI ANALYSIS PAGE -->
+            <div id="page-ai-analysis" class="page">
+                <div class="ai-analysis">
+                    <div class="card card-full">
+                        <div class="card-header">🤖 AI THREAT DETECTION REPORT</div>
+                        <div class="ai-report">
+                            <div class="analysis-section">
+                                <h3>Session Behavior Analysis</h3>
+                                <div class="analysis-item">
+                                    <span class="label">Login Pattern:</span>
+                                    <span class="value">Normal</span>
+                                </div>
+                                <div class="analysis-item">
+                                    <span class="label">Device Fingerprint:</span>
+                                    <span class="value">Recognized</span>
+                                </div>
+                                <div class="analysis-item">
+                                    <span class="label">Geographic Location:</span>
+                                    <span class="value">Expected</span>
+                                </div>
+                                <div class="analysis-item">
+                                    <span class="label">Time Pattern:</span>
+                                    <span class="value">Consistent</span>
+                                </div>
+                            </div>
+
+                            <div class="analysis-section">
+                                <h3>AI Risk Model Output</h3>
+                                <div id="ai-factors" class="ai-factors">
+                                    <div class="factor-item">
+                                        <span class="factor-name">Anomaly Score:</span>
+                                        <div class="factor-bar">
+                                            <div class="factor-fill" style="width: 15%"></div>
+                                        </div>
+                                        <span class="factor-value">15%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary" onclick="runFullAnalysis()" style="margin-top: 20px;">
+                                EXECUTE FULL ANALYSIS
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+    <script src="../js/utils.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>
